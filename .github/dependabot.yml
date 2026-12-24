@@ -1,0 +1,68 @@
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: "cron"
+          cronjob: "0 6 * * 1"
+      open-pull-requests-limit: 10
+      cooldown:
+          default-days: 1
+      commit-message:
+          prefix: "dependabot(npm)"
+      labels:
+          - "dependencies"
+          - "dependabot:npm"
+      groups:
+          next-and-react:
+              patterns:
+                  - "next"
+                  - "eslint-config-next"
+                  - "react"
+                  - "react-dom"
+                  - "@types/react"
+                  - "@types/react-dom"
+          tailwind-and-postcss:
+              patterns:
+                  - "tailwindcss"
+                  - "@tailwindcss/*"
+                  - "postcss"
+                  - "autoprefixer"
+          eslint:
+              patterns:
+                  - "eslint"
+                  - "eslint-*"
+                  - "@typescript-eslint/*"
+          typescript:
+              patterns:
+                  - "typescript"
+                  - "@types/node"
+          portfolio-ui-and-motion:
+              patterns:
+                  - "@heroicons/react"
+                  - "react-icons"
+                  - "motion"
+          portfolio-integrations:
+              patterns:
+                  - "nodemailer"
+                  - "react-hook-form"
+
+    - package-ecosystem: github-actions
+      directory:
+          - "/"
+          - "/.github/actions/*"
+      schedule:
+          interval: "cron"
+          cronjob: "0 6 * * 1"
+      open-pull-requests-limit: 10
+      cooldown:
+          default-days: 1
+      commit-message:
+          prefix: "dependabot(ci)"
+      labels:
+          - "dependencies"
+          - "dependabot:github-actions"
+      groups:
+          github-actions:
+              patterns:
+                  - "*"
